@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f2">
+  <title>Pomodoro Study Timer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pomodoro Study Timer home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>Study Timer</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#timer">Timer</a>
+        <a href="#plan">Study plan</a>
+        <a href="#progress">Progress</a>
+      </nav>
+      <button class="avatar" type="button" aria-label="Profile">S</button>
+    </header>
+
+    <main>
+      <section class="welcome-row" aria-labelledby="welcome-title">
+        <div>
+          <p class="eyebrow">MONDAY, 27 NOVEMBER</p>
+          <h1 id="welcome-title">Make this session count.</h1>
+          <p class="muted">A little focus, one session at a time.</p>
+        </div>
+        <div class="day-chip"><span class="status-dot"></span> Your study space</div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="timer-panel panel" id="timer" aria-labelledby="timer-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">POMODORO SESSION</p>
+              <h2 id="timer-title">Focus time</h2>
+            </div>
+            <button class="more-button" type="button" aria-label="Timer settings">•••</button>
+          </div>
+
+          <div class="timer-face" aria-label="25 minutes remaining">
+            <div class="timer-inner">
+              <span class="timer-label">FOCUS</span>
+              <span class="time">25:00</span>
+              <span class="timer-caption">Session 1 of 4</span>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button class="button button-primary" type="button">Start focus</button>
+            <button class="button button-secondary" type="button" aria-label="Reset timer">↺</button>
+          </div>
+
+          <div class="session-track" aria-label="Session progress: one of four">
+            <span class="track-dot current">1</span><span class="track-line"></span>
+            <span class="track-dot">2</span><span class="track-line"></span>
+            <span class="track-dot">3</span><span class="track-line"></span>
+            <span class="track-dot">4</span>
+          </div>
+          <p class="cycle-note">Next up <strong>5 min break</strong></p>
+        </section>
+
+        <section class="plan-panel panel" id="plan" aria-labelledby="plan-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">STAY ON TRACK</p>
+              <h2 id="plan-title">Today's study plan</h2>
+            </div>
+            <button class="text-button" type="button">+ Add task</button>
+          </div>
+
+          <div class="task-list">
+            <article class="task-item task-current">
+              <span class="check-ring" aria-hidden="true"></span>
+              <div class="task-copy">
+                <h3>Review biology notes</h3>
+                <p>Chapter 4 · 2 focus sessions</p>
+              </div>
+              <span class="task-tag">Now</span>
+            </article>
+            <article class="task-item">
+              <span class="check-ring" aria-hidden="true"></span>
+              <div class="task-copy">
+                <h3>Practice algebra problems</h3>
+                <p>Worksheet · 3 focus sessions</p>
+              </div>
+              <span class="task-tag">Next</span>
+            </article>
+            <article class="task-item">
+              <span class="check-ring" aria-hidden="true"></span>
+              <div class="task-copy">
+                <h3>Read history notes</h3>
+                <p>Pages 32-40 · 1 focus session</p>
+              </div>
+              <span class="task-tag">Later</span>
+            </article>
+          </div>
+
+          <button class="all-tasks" type="button">View all tasks <span aria-hidden="true">→</span></button>
+        </section>
+      </div>
+
+      <section class="progress-panel panel" id="progress" aria-labelledby="progress-title">
+        <div class="progress-intro">
+          <p class="eyebrow">YOUR MOMENTUM</p>
+          <h2 id="progress-title">Today's progress</h2>
+          <p class="muted">Keep showing up. It adds up.</p>
+        </div>
+        <div class="stat">
+          <span class="stat-value">0<span class="stat-unit">min</span></span>
+          <span class="stat-label">Focused today</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">0<span class="stat-unit">/ 4</span></span>
+          <span class="stat-label">Sessions complete</span>
+        </div>
+        <div class="progress-visual" aria-label="Daily goal progress: 0 percent">
+          <div class="progress-track"><span></span></div>
+          <span>Daily goal <strong>0%</strong></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Study Timer</span>
+      <span>Focus well. Rest well.</span>
+    </footer>
+  </div>
+</body>
+</html>
