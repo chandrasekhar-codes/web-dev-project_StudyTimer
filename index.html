@@ -3,132 +3,317 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f5f2">
-  <title>Pomodoro Study Timer</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>Study Timer Wireframe</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f1f1f1;
+      color: #222;
+      font: 15px/1.45 Arial, sans-serif;
+    }
+    .page { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    .wire-label {
+      color: #666;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 74px;
+      border-bottom: 1px solid #aaa;
+    }
+    .identity { display: flex; align-items: center; gap: 12px; }
+    .logo-placeholder {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px dashed #777;
+      background: #e3e3e3;
+      color: #555;
+      font-size: 10px;
+    }
+    .name-placeholder { width: 118px; height: 13px; background: #bdbdbd; }
+    nav { display: flex; gap: 25px; }
+    nav a { color: #444; font-size: 13px; text-decoration: none; }
+    .profile-placeholder {
+      width: 34px;
+      height: 34px;
+      border: 1px dashed #777;
+      border-radius: 50%;
+      background: #e3e3e3;
+    }
+    .intro {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 32px 0 22px;
+    }
+    .intro h1 { margin: 6px 0; font-size: 28px; font-weight: 500; }
+    .intro p { margin: 0; color: #666; }
+    .date-placeholder {
+      width: 150px;
+      height: 32px;
+      border: 1px dashed #999;
+      background: #e7e7e7;
+    }
+    .columns {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+    }
+    .panel {
+      border: 1px solid #999;
+      background: #f8f8f8;
+      padding: 22px;
+    }
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #ccc;
+    }
+    .panel-heading h2 { margin: 0; font-size: 17px; font-weight: 500; }
+    .small-placeholder {
+      width: 32px;
+      height: 28px;
+      border: 1px dashed #999;
+      background: #e6e6e6;
+    }
+    .timer-panel { min-height: 440px; text-align: center; }
+    .timer-ring {
+      display: grid;
+      width: 225px;
+      height: 225px;
+      margin: 24px auto 18px;
+      place-items: center;
+      border: 2px dashed #888;
+      border-radius: 50%;
+      background: #ededed;
+    }
+    .timer-ring-inner { display: flex; flex-direction: column; gap: 5px; }
+    .timer-time { font-size: 40px; font-weight: 400; letter-spacing: .02em; }
+    .timer-subtext { color: #666; font-size: 12px; }
+    .button-row { display: flex; justify-content: center; gap: 10px; }
+    .button-placeholder {
+      min-width: 118px;
+      padding: 10px 16px;
+      border: 1px solid #777;
+      background: #e3e3e3;
+      color: #333;
+      font-size: 13px;
+    }
+    .button-placeholder.secondary { min-width: 82px; background: #f8f8f8; }
+    .cycle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 23px 0 8px;
+    }
+    .cycle span {
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border: 1px solid #888;
+      border-radius: 50%;
+      background: #eee;
+      color: #555;
+      font-size: 10px;
+    }
+    .cycle .cycle-line { width: 25px; height: 1px; border: 0; border-radius: 0; background: #aaa; }
+    .break-placeholder { margin: 0; color: #666; font-size: 12px; }
+    .task-list { display: grid; gap: 10px; padding-top: 17px; }
+    .task-row {
+      display: grid;
+      grid-template-columns: 20px 1fr auto;
+      align-items: start;
+      gap: 11px;
+      min-height: 76px;
+      padding: 13px;
+      border: 1px solid #bbb;
+      background: #f3f3f3;
+    }
+    .checkbox-placeholder {
+      width: 16px;
+      height: 16px;
+      border: 1px solid #777;
+      background: #fff;
+    }
+    .task-lines { display: grid; gap: 8px; }
+    .task-title-placeholder { width: min(205px, 100%); height: 12px; background: #bdbdbd; }
+    .task-detail-placeholder { width: min(145px, 85%); height: 9px; background: #ddd; }
+    .tag-placeholder {
+      width: 48px;
+      height: 20px;
+      border: 1px dashed #999;
+      background: #e5e5e5;
+    }
+    .add-placeholder {
+      width: 110px;
+      height: 30px;
+      margin: 13px 0 0 auto;
+      border: 1px dashed #888;
+      background: #eee;
+    }
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .summary { min-height: 145px; }
+    .stat-row { display: flex; gap: 30px; padding-top: 17px; }
+    .stat-box { display: grid; gap: 7px; }
+    .stat-number-placeholder { width: 70px; height: 25px; background: #bdbdbd; }
+    .stat-label-placeholder { width: 105px; height: 9px; background: #ddd; }
+    .goal-label { display: flex; justify-content: space-between; margin: 17px 0 7px; color: #555; font-size: 12px; }
+    .goal-track { height: 12px; border: 1px solid #999; background: #e5e5e5; }
+    .goal-fill { width: 28%; height: 100%; background: #bdbdbd; }
+    .notes-box {
+      min-height: 60px;
+      margin-top: 16px;
+      border: 1px dashed #aaa;
+      background: #f3f3f3;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 20px;
+      padding: 16px 0 22px;
+      border-top: 1px solid #aaa;
+      color: #666;
+      font-size: 11px;
+    }
+    @media (max-width: 720px) {
+      .columns, .lower-grid { grid-template-columns: 1fr; }
+      .timer-panel { min-height: 0; }
+    }
+    @media (max-width: 500px) {
+      .page { width: calc(100% - 24px); }
+      header { min-height: 62px; }
+      nav { gap: 12px; }
+      nav a { font-size: 11px; }
+      nav a:last-child { display: none; }
+      .intro { align-items: flex-start; flex-direction: column; padding-top: 24px; }
+      .intro h1 { font-size: 23px; }
+      .panel { padding: 16px; }
+      .timer-ring { width: 200px; height: 200px; }
+      .stat-row { gap: 17px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Pomodoro Study Timer home">
-        <span class="brand-mark" aria-hidden="true">P</span>
-        <span>Study Timer</span>
-      </a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a class="active" href="#timer">Timer</a>
+  <div class="page">
+    <header>
+      <div class="identity" aria-label="App name placeholder">
+        <div class="logo-placeholder">LOGO</div>
+        <div class="name-placeholder"></div>
+      </div>
+      <nav aria-label="Page navigation">
+        <a href="#timer">Timer</a>
         <a href="#plan">Study plan</a>
         <a href="#progress">Progress</a>
       </nav>
-      <button class="avatar" type="button" aria-label="Profile">S</button>
+      <div class="profile-placeholder" aria-label="Profile placeholder"></div>
     </header>
 
     <main>
-      <section class="welcome-row" aria-labelledby="welcome-title">
+      <section class="intro">
         <div>
-          <p class="eyebrow">FRIDAY, 27 NOVEMBER</p>
-          <h1 id="welcome-title">Make this session count.</h1>
-          <p class="muted">A little focus, one session at a time.</p>
+          <div class="wire-label">Date placeholder</div>
+          <h1>Page heading placeholder</h1>
+          <p>Short supporting text goes here.</p>
         </div>
-        <div class="day-chip"><span class="status-dot"></span> Your study space</div>
+        <div class="date-placeholder" aria-label="Date or status placeholder"></div>
       </section>
 
-      <div class="dashboard-grid">
-        <section class="timer-panel panel" id="timer" aria-labelledby="timer-title">
+      <div class="columns">
+        <section class="panel timer-panel" id="timer" aria-labelledby="timer-heading">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">POMODORO SESSION</p>
-              <h2 id="timer-title">Focus time</h2>
+              <div class="wire-label">Timer section</div>
+              <h2 id="timer-heading">Focus session</h2>
             </div>
-            <button class="more-button" type="button" aria-label="Timer settings">•••</button>
+            <div class="small-placeholder" aria-label="Settings placeholder"></div>
           </div>
-
-          <div class="timer-face" aria-label="25 minutes remaining">
-            <div class="timer-inner">
-              <span class="timer-label">FOCUS</span>
-              <span class="time">25:00</span>
-              <span class="timer-caption">Session 1 of 4</span>
+          <div class="timer-ring" aria-label="Timer display placeholder">
+            <div class="timer-ring-inner">
+              <span class="wire-label">Mode</span>
+              <span class="timer-time">25:00</span>
+              <span class="timer-subtext">Session 1 of 4</span>
             </div>
           </div>
-
-          <div class="timer-controls">
-            <button class="button button-primary" type="button">Start focus</button>
-            <button class="button button-secondary" type="button" aria-label="Reset timer">↺</button>
+          <div class="button-row">
+            <button class="button-placeholder" type="button">Start / pause</button>
+            <button class="button-placeholder secondary" type="button">Reset</button>
           </div>
-
-          <div class="session-track" aria-label="Session progress: one of four">
-            <span class="track-dot current">1</span><span class="track-line"></span>
-            <span class="track-dot">2</span><span class="track-line"></span>
-            <span class="track-dot">3</span><span class="track-line"></span>
-            <span class="track-dot">4</span>
+          <div class="cycle" aria-label="Four session placeholders">
+            <span>1</span><span class="cycle-line"></span><span>2</span>
+            <span class="cycle-line"></span><span>3</span><span class="cycle-line"></span><span>4</span>
           </div>
-          <p class="cycle-note">Next up <strong>5 min break</strong></p>
+          <p class="break-placeholder">Next break: 5 minutes</p>
         </section>
 
-        <section class="plan-panel panel" id="plan" aria-labelledby="plan-title">
+        <section class="panel" id="plan" aria-labelledby="plan-heading">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">STAY ON TRACK</p>
-              <h2 id="plan-title">Today's study plan</h2>
+              <div class="wire-label">Task section</div>
+              <h2 id="plan-heading">Study plan</h2>
             </div>
-            <button class="text-button" type="button">+ Add task</button>
+            <div class="small-placeholder" aria-label="Add task placeholder"></div>
           </div>
-
           <div class="task-list">
-            <article class="task-item task-current">
-              <span class="check-ring" aria-hidden="true"></span>
-              <div class="task-copy">
-                <h3>Review biology notes</h3>
-                <p>Chapter 4 · 2 focus sessions</p>
-              </div>
-              <span class="task-tag">Now</span>
-            </article>
-            <article class="task-item">
-              <span class="check-ring" aria-hidden="true"></span>
-              <div class="task-copy">
-                <h3>Practice algebra problems</h3>
-                <p>Worksheet · 3 focus sessions</p>
-              </div>
-              <span class="task-tag">Next</span>
-            </article>
-            <article class="task-item">
-              <span class="check-ring" aria-hidden="true"></span>
-              <div class="task-copy">
-                <h3>Read history notes</h3>
-                <p>Pages 32-40 · 1 focus session</p>
-              </div>
-              <span class="task-tag">Later</span>
-            </article>
+            <div class="task-row">
+              <span class="checkbox-placeholder"></span>
+              <span class="task-lines"><span class="task-title-placeholder"></span><span class="task-detail-placeholder"></span></span>
+              <span class="tag-placeholder"></span>
+            </div>
+            <div class="task-row">
+              <span class="checkbox-placeholder"></span>
+              <span class="task-lines"><span class="task-title-placeholder"></span><span class="task-detail-placeholder"></span></span>
+              <span class="tag-placeholder"></span>
+            </div>
+            <div class="task-row">
+              <span class="checkbox-placeholder"></span>
+              <span class="task-lines"><span class="task-title-placeholder"></span><span class="task-detail-placeholder"></span></span>
+              <span class="tag-placeholder"></span>
+            </div>
           </div>
-
-          <button class="all-tasks" type="button">View all tasks <span aria-hidden="true">→</span></button>
+          <div class="add-placeholder" aria-label="View all tasks placeholder"></div>
         </section>
       </div>
 
-      <section class="progress-panel panel" id="progress" aria-labelledby="progress-title">
-        <div class="progress-intro">
-          <p class="eyebrow">YOUR MOMENTUM</p>
-          <h2 id="progress-title">Today's progress</h2>
-          <p class="muted">Keep showing up. It adds up.</p>
-        </div>
-        <div class="stat">
-          <span class="stat-value">0<span class="stat-unit">min</span></span>
-          <span class="stat-label">Focused today</span>
-        </div>
-        <div class="stat">
-          <span class="stat-value">0<span class="stat-unit">/ 4</span></span>
-          <span class="stat-label">Sessions complete</span>
-        </div>
-        <div class="progress-visual" aria-label="Daily goal progress: 0 percent">
-          <div class="progress-track"><span></span></div>
-          <span>Daily goal <strong>0%</strong></span>
-        </div>
-      </section>
+      <div class="lower-grid">
+        <section class="panel summary" id="progress" aria-labelledby="progress-heading">
+          <div class="wire-label">Progress section</div>
+          <h2 id="progress-heading">Daily progress</h2>
+          <div class="stat-row">
+            <div class="stat-box"><span class="stat-number-placeholder"></span><span class="stat-label-placeholder"></span></div>
+            <div class="stat-box"><span class="stat-number-placeholder"></span><span class="stat-label-placeholder"></span></div>
+          </div>
+        </section>
+        <section class="panel summary" aria-labelledby="goal-heading">
+          <div class="wire-label">Goal section</div>
+          <h2 id="goal-heading">Daily goal</h2>
+          <div class="goal-label"><span>Progress placeholder</span><span>0 / 4</span></div>
+          <div class="goal-track"><div class="goal-fill"></div></div>
+          <div class="notes-box" aria-label="Optional notes placeholder"></div>
+        </section>
+      </div>
     </main>
 
-    <footer class="footer">
-      <span>Study Timer</span>
-      <span>Focus well. Rest well.</span>
-    </footer>
+    <footer><span>Footer placeholder</span><span>Optional supporting links</span></footer>
   </div>
 </body>
 </html>
